@@ -1,4 +1,4 @@
-import type { Temporal } from "ponyfill-temporal";
+import type { Temporal } from "temporal-spec";
 
 /**
  * Temporal types that have both a year and a month.

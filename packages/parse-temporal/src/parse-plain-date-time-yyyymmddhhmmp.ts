@@ -1,4 +1,4 @@
-import { Temporal } from "ponyfill-temporal";
+import { Temporal } from "temporal-polyfill/full";
 import { parsePlainDate } from "./parse-plain-date.js";
 
 const WHITESPACE_RE = /\s+/;

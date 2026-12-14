@@ -11,7 +11,7 @@
  * @module
  * @see {@link https://github.com/macalinao/temporal-utils/tree/master/packages/temporal-zod | temporal-zod on GitHub}
  */
-import type { Temporal } from "ponyfill-temporal";
+import type { Temporal } from "temporal-spec";
 import type * as z from "zod";
 import {
   DURATION_PATTERN,
@@ -66,15 +66,15 @@ function registerJSONSchema<T extends [z.ZodType, ...z.ZodType[]]>(
   schemas: T,
   jsonSchema: TemporalJSONSchema,
 ): T {
-  const { id, ...metaWithoutId } = jsonSchema;
+  const { id: _id, ...metaWithoutId } = jsonSchema;
   return schemas.map((schema, i) => {
     // First schema gets id in metadata for $defs/$ref dedup in composed schemas.
     // Registering multiple schemas with the same id causes "Duplicate schema id"
     // errors when both appear in the same z.object().
     const cloned = schema.meta(i === 0 ? jsonSchema : metaWithoutId);
-    // Override to prevent "unrepresentable type" errors for instanceof/transform
-    // schemas. Include id so standalone conversion includes it for all schemas.
-    cloned._zod.toJSONSchema = () => ({ type: jsonSchema.type, id });
+    // Override the type so Zod can represent instanceof and transform schemas.
+    // Zod takes the definition ID from the metadata of the coercing schema.
+    cloned._zod.toJSONSchema = () => ({ type: jsonSchema.type });
     // Clear parent ref set by clone() — the original schema won't be in the
     // toJSONSchema seen map, which causes flattenRef to crash.
     cloned._zod.parent = undefined;

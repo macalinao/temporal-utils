@@ -45,16 +45,17 @@
     "test": "bun test src/"
   },
   "dependencies": {
-    "ponyfill-temporal": "workspace:*",
+    "temporal-polyfill": "catalog:",
+    "temporal-spec": "catalog:",
     "tslib": "catalog:"
   },
   "devDependencies": {
     "@macalinao/tsconfig": "catalog:",
     "@types/bun": "catalog:",
-    "ajv": "^8.18.0",
+    "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
     "typescript": "catalog:",
-    "zod": "^4.1.11"
+    "zod": "^4.6.7"
   },
   "peerDependencies": {
     "zod": "^4.0.0"

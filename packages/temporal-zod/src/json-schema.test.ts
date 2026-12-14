@@ -7,7 +7,7 @@ import * as _addFormats from "ajv-formats";
 // CJS/ESM interop: ajv-formats default export type is lost through namespace import
 const addFormats = _addFormats.default as unknown as FormatsPlugin;
 
-import { Temporal } from "ponyfill-temporal";
+import { Temporal } from "temporal-polyfill/full";
 import * as z from "zod";
 import {
   DURATION_PATTERN,
@@ -98,7 +98,7 @@ describe("toJSONSchema", () => {
     describe(t.name, () => {
       const expectedFields: Record<string, unknown> = {
         type: "string",
-        id: t.name,
+        description: expect.any(String),
       };
       if ("pattern" in t) {
         expectedFields.pattern = t.pattern;
@@ -107,23 +107,26 @@ describe("toJSONSchema", () => {
         expectedFields.format = t.format;
       }
 
+      const expectedSchema = {
+        $ref: `#/$defs/${t.name}`,
+        $defs: { [t.name]: expectedFields },
+      };
+
       test("coerce schema has correct fields", () => {
-        const schema = z.toJSONSchema(t.coerce);
-        expect(schema).toMatchObject(expectedFields);
-        expect(schema).toHaveProperty("description");
+        expect(z.toJSONSchema(t.coerce)).toMatchObject(expectedSchema);
       });
 
       test("instance schema has correct fields", () => {
-        const schema = z.toJSONSchema(t.instance);
-        expect(schema).toMatchObject(expectedFields);
-        expect(schema).toHaveProperty("description");
+        expect(z.toJSONSchema(t.instance)).toMatchObject(expectedFields);
       });
 
       test("works with both io: input and io: output", () => {
-        const input = z.toJSONSchema(t.coerce, { io: "input" });
-        const output = z.toJSONSchema(t.coerce, { io: "output" });
-        expect(input).toMatchObject(expectedFields);
-        expect(output).toMatchObject(expectedFields);
+        expect(z.toJSONSchema(t.coerce, { io: "input" })).toMatchObject(
+          expectedSchema,
+        );
+        expect(z.toJSONSchema(t.coerce, { io: "output" })).toMatchObject(
+          expectedSchema,
+        );
       });
     });
   }
@@ -163,28 +166,6 @@ describe("$defs in composed schemas", () => {
     expect(defs).toHaveProperty(["Temporal.Duration"]);
   });
 });
-
-/**
- * Strips the Zod-specific `id` field from a JSON schema (recursively)
- * so AJV can compile it. AJV treats bare `id` as a legacy draft-04
- * keyword and refuses it in draft-2020-12 mode.
- */
-function stripZodId(obj: unknown): unknown {
-  if (typeof obj !== "object" || obj === null) {
-    return obj;
-  }
-  if (Array.isArray(obj)) {
-    return obj.map(stripZodId);
-  }
-  const result: Record<string, unknown> = {};
-  for (const [k, v] of Object.entries(obj)) {
-    if (k === "id") {
-      continue;
-    }
-    result[k] = stripZodId(v);
-  }
-  return result;
-}
 
 const IO_MODES = [
   { name: "default", opts: {} },
@@ -236,11 +217,9 @@ describe("JSON.parse(JSON.stringify(...)) round-trip validates against generated
 
   for (const mode of IO_MODES) {
     describe(`with ${mode.name}`, () => {
-      const jsonSchema = stripZodId(z.toJSONSchema(zodSchema, mode.opts));
+      const jsonSchema = z.toJSONSchema(zodSchema, mode.opts);
       const ajv = addFormats(new Ajv2020(), { mode: "fast" });
-      const validate: ValidateFunction = ajv.compile(
-        jsonSchema as Record<string, unknown>,
-      );
+      const validate: ValidateFunction = ajv.compile(jsonSchema);
 
       test("serialized Temporal object validates", () => {
         const serialized: unknown = JSON.parse(JSON.stringify(temporalObject));
@@ -304,9 +283,7 @@ describe("JSON.parse(JSON.stringify(...)) round-trip validates against generated
  */
 describe("PlainDate format vs. calendar annotation", () => {
   const ajv = addFormats(new Ajv2020(), { mode: "fast" });
-  const validate: ValidateFunction = ajv.compile(
-    stripZodId(z.toJSONSchema(zPlainDate)) as Record<string, unknown>,
-  );
+  const validate: ValidateFunction = ajv.compile(z.toJSONSchema(zPlainDate));
   const hebrew = Temporal.PlainDate.from("2023-01-15")
     .withCalendar("hebrew")
     .toJSON();
@@ -434,7 +411,6 @@ describe("full JSON Schema snapshot for all types", () => {
 
     expect(defs["Temporal.Instant"]).toEqual({
       type: "string",
-      id: "Temporal.Instant",
       description:
         "An ISO 8601 instant string with a required UTC offset (e.g. 2023-01-15T13:45:30Z)",
       format: "date-time",
@@ -443,7 +419,6 @@ describe("full JSON Schema snapshot for all types", () => {
 
     expect(defs["Temporal.PlainDate"]).toEqual({
       type: "string",
-      id: "Temporal.PlainDate",
       description: "An ISO 8601 date string without time (e.g. 2023-01-15)",
       format: "date",
       pattern: PLAIN_DATE_PATTERN,
@@ -451,7 +426,6 @@ describe("full JSON Schema snapshot for all types", () => {
 
     expect(defs["Temporal.PlainTime"]).toEqual({
       type: "string",
-      id: "Temporal.PlainTime",
       description:
         "An ISO 8601 time string without date or timezone (e.g. 13:45:30)",
       pattern: PLAIN_TIME_PATTERN,
@@ -459,7 +433,6 @@ describe("full JSON Schema snapshot for all types", () => {
 
     expect(defs["Temporal.PlainDateTime"]).toEqual({
       type: "string",
-      id: "Temporal.PlainDateTime",
       description:
         "An ISO 8601 date-time string without timezone (e.g. 2023-01-15T13:45:30)",
       pattern: PLAIN_DATE_TIME_PATTERN,
@@ -467,21 +440,18 @@ describe("full JSON Schema snapshot for all types", () => {
 
     expect(defs["Temporal.PlainYearMonth"]).toEqual({
       type: "string",
-      id: "Temporal.PlainYearMonth",
       description: "An ISO 8601 year-month string (e.g. 2023-01)",
       pattern: PLAIN_YEAR_MONTH_PATTERN,
     });
 
     expect(defs["Temporal.PlainMonthDay"]).toEqual({
       type: "string",
-      id: "Temporal.PlainMonthDay",
       description: "An ISO 8601 month-day string (e.g. --01-15 or 01-15)",
       pattern: PLAIN_MONTH_DAY_PATTERN,
     });
 
     expect(defs["Temporal.ZonedDateTime"]).toEqual({
       type: "string",
-      id: "Temporal.ZonedDateTime",
       description:
         "An ISO 8601 date-time string with timezone offset and IANA annotation (e.g. 2023-01-15T13:45:30+08:00[Asia/Manila])",
       pattern: ZONED_DATE_TIME_PATTERN,
@@ -489,7 +459,6 @@ describe("full JSON Schema snapshot for all types", () => {
 
     expect(defs["Temporal.Duration"]).toEqual({
       type: "string",
-      id: "Temporal.Duration",
       description: "An ISO 8601 duration string (e.g. PT1H30M, P1Y2M3D)",
       format: "duration",
       pattern: DURATION_PATTERN,

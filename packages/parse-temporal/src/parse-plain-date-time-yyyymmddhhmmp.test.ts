@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { Temporal } from "ponyfill-temporal";
+import { Temporal } from "temporal-polyfill/full";
 import { parsePlainDateTimeYYYYMMDDHHMMp } from "./parse-plain-date-time-yyyymmddhhmmp.js";
 
 describe("parsePlainDateTimeYYYYMMDDHHMMp", () => {

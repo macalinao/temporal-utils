@@ -1,4 +1,4 @@
-import { Temporal } from "ponyfill-temporal";
+import { Temporal } from "temporal-polyfill/full";
 import * as z from "zod";
 import {
   DATE_PART,

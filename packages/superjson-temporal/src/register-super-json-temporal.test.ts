@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { Temporal } from "ponyfill-temporal";
+import { Temporal } from "temporal-polyfill/full";
 import { default as SuperJSON } from "superjson";
 import { registerSuperJSONTemporal } from "./register-super-json-temporal.js";
 

@@ -1,4 +1,4 @@
-import { Temporal } from "ponyfill-temporal";
+import { Temporal } from "temporal-polyfill/full";
 
 /**
  * Parses a time in HHMM to a {@link Temporal.PlainTime}.

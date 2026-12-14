@@ -1,5 +1,5 @@
 import type { SuperJSON } from "superjson";
-import { Temporal } from "ponyfill-temporal";
+import { Temporal } from "temporal-polyfill/full";
 
 export const registerSuperJSONTemporal = (
   superjson: Pick<SuperJSON, "registerCustom">,

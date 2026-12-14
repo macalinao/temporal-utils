@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { Intl, Temporal } from "ponyfill-temporal";
+import { Intl, Temporal } from "temporal-polyfill/full";
 import { formatTemporal } from "./format-temporal.js";
 
 describe("formatTemporal", () => {
@@ -63,8 +63,8 @@ describe("formatTemporal", () => {
       timeZoneName: "longGeneric",
     });
     const result = formatTemporal(zonedDateTime, formatter);
-    expect(result).toBe(
-      "May 15, 2023 at 1:45:30 in the afternoon Philippine Standard Time",
+    expect(result).toMatch(
+      /^May 15, 2023 at 1:45:30 (PM|in the afternoon) Philippine Standard Time$/,
     );
   });
 
