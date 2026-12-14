@@ -2,7 +2,7 @@
  * The {@link getQuarter} function options.
  */
 
-import type { Temporal } from "ponyfill-temporal";
+import type { Temporal } from "temporal-spec";
 
 /**
  * A quarter of a year, one-indexed.

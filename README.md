@@ -2,7 +2,7 @@
 
 A collection of TypeScript utilities for the [TC39 Temporal proposal](https://tc39.es/proposal-temporal/).
 
-All packages rely on the use of [temporal-polyfill](https://github.com/fullcalendar/temporal-polyfill). Packages use `instanceof` checks to determine if a type is supported, so one must ensure to use that exact polyfill.
+Utilities that construct Temporal values use the full entry point of [temporal-polyfill](https://github.com/fullcalendar/temporal-polyfill) 1.x. For Zod validation and SuperJSON registration, construct values with `Temporal` from `temporal-polyfill/full` so the utilities recognize their constructors.
 
 ## Documentation
 

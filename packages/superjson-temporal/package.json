@@ -38,13 +38,13 @@
     "test": "bun test src/"
   },
   "dependencies": {
-    "ponyfill-temporal": "workspace:*",
+    "temporal-polyfill": "catalog:",
     "tslib": "catalog:"
   },
   "devDependencies": {
     "@macalinao/tsconfig": "catalog:",
     "@types/bun": "catalog:",
-    "superjson": "^2.2.2",
+    "superjson": "^2.2.7",
     "typescript": "catalog:"
   },
   "peerDependencies": {

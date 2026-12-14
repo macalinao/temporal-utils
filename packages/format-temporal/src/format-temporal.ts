@@ -1,4 +1,4 @@
-import type { Intl, Temporal } from "ponyfill-temporal";
+import type { Intl, Temporal } from "temporal-spec";
 
 /**
  * A type that can be formatted using {@link formatTemporal}.

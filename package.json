@@ -11,11 +11,11 @@
       "packages/*"
     ],
     "catalog": {
-      "@macalinao/tsconfig": "^3.2.5",
-      "@types/bun": "^1.4.2",
-      "temporal-polyfill": "^1.0.5",
+      "@macalinao/tsconfig": "^4.0.0",
+      "@types/bun": "^1.4.5",
+      "temporal-polyfill": "^1.0.9",
       "temporal-spec": "^1.0.1",
-      "tslib": "^2.8.1",
+      "tslib": "^2.9.1",
       "typescript": "^7.0.2"
     }
   },
@@ -33,18 +33,16 @@
     "ci:publish": "./scripts/ci-publish.sh"
   },
   "devDependencies": {
-    "@changesets/cli": "^2.31.1",
-    "oxfmt": "0.55.0",
-    "oxlint": "1.69.0",
-    "oxlint-tsgolint": "0.23.0",
-    "temporal-polyfill": "^1.0.5",
-    "turbo": "^2.11.2",
-    "typedoc": "^0.28.20",
-    "typescript": "~6.0.3"
+    "@changesets/cli": "^3.2.0",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "turbo": "^2.11.14",
+    "typedoc": "^0.28.20"
   },
   "engines": {
     "bun": ">=1.4.2",
     "node": ">=22"
   },
-  "packageManager": "bun@1.4.2"
+  "packageManager": "bun@1.4.5"
 }

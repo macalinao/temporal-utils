@@ -44,16 +44,16 @@
   },
   "devDependencies": {
     "@macalinao/tsconfig": "catalog:",
-    "@orpc/zod": "^1.14.0",
+    "@orpc/zod": "^1.17.3",
     "@types/bun": "catalog:",
-    "ponyfill-temporal": "workspace:*",
+    "temporal-polyfill": "catalog:",
     "temporal-zod": "workspace:*",
     "typescript": "catalog:",
-    "zod": "^4.1.11"
+    "zod": "^4.6.7"
   },
   "peerDependencies": {
     "@orpc/zod": "^1.14.0",
-    "temporal-zod": "^0.8.0",
+    "temporal-zod": "workspace:^",
     "zod": "^4.0.0"
   }
 }

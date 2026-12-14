@@ -38,7 +38,7 @@
     "test": "bun test src/"
   },
   "dependencies": {
-    "ponyfill-temporal": "workspace:*",
+    "temporal-polyfill": "catalog:",
     "tslib": "catalog:"
   },
   "devDependencies": {

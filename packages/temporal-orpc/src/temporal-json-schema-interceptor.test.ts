@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { ZodToJsonSchemaConverter } from "@orpc/zod/zod4";
-import { Temporal } from "ponyfill-temporal";
+import { Temporal } from "temporal-polyfill/full";
 import {
   DURATION_PATTERN,
   INSTANT_PATTERN,
@@ -40,7 +40,7 @@ const bareConverter = new ZodToJsonSchemaConverter();
 
 function convert(schema: z.ZodType): Record<string, unknown> {
   const [, json] = converter.convert(schema, { strategy: "input" });
-  return json as Record<string, unknown>;
+  return json;
 }
 
 describe("temporalJsonSchemaInterceptor", () => {

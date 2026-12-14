@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { Temporal } from "ponyfill-temporal";
+import { Temporal } from "temporal-polyfill/full";
 import { sortedTuple } from "./comparators.js";
 
 describe("sortedTuple for ZonedDateTime", () => {

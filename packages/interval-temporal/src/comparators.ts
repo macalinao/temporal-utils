@@ -1,4 +1,4 @@
-import { Temporal } from "ponyfill-temporal";
+import { Temporal } from "temporal-polyfill/full";
 
 /**
  * A temporal type that can be compared to itself.
