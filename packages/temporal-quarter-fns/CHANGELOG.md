@@ -1,5 +1,13 @@
 # temporal-quarter-fns
 
+## 1.0.0
+
+### Major Changes
+
+- c650c97: Use Temporal 1.x directly. The utilities retain their existing exports and use `temporal-spec` for type-only imports and `temporal-polyfill/full` where they need Temporal at runtime. When using an API that checks Temporal constructor identity, create values with the same `Temporal` implementation as the utility.
+  
+  With the updated Zod version, generated schemas can reference standalone Temporal types through `$ref` and `$defs`. Zod uses the definition name for the type identifier and omits the legacy `id` keyword from the schema body.
+
 ## 0.5.0
 
 ### Minor Changes

@@ -15,7 +15,7 @@
     },
     "packages/format-temporal": {
       "name": "format-temporal",
-      "version": "0.6.1",
+      "version": "1.0.0",
       "dependencies": {
         "temporal-spec": "catalog:",
         "tslib": "catalog:",
@@ -29,7 +29,7 @@
     },
     "packages/interval-temporal": {
       "name": "interval-temporal",
-      "version": "0.6.0",
+      "version": "1.0.0",
       "dependencies": {
         "temporal-polyfill": "catalog:",
         "tslib": "catalog:",
@@ -42,7 +42,7 @@
     },
     "packages/parse-temporal": {
       "name": "parse-temporal",
-      "version": "0.6.1",
+      "version": "1.0.0",
       "dependencies": {
         "temporal-polyfill": "catalog:",
         "tslib": "catalog:",
@@ -55,7 +55,7 @@
     },
     "packages/superjson-temporal": {
       "name": "superjson-temporal",
-      "version": "0.6.0",
+      "version": "1.0.0",
       "dependencies": {
         "temporal-polyfill": "catalog:",
         "tslib": "catalog:",
@@ -72,7 +72,7 @@
     },
     "packages/temporal-orpc": {
       "name": "temporal-orpc",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "dependencies": {
         "tslib": "catalog:",
       },
@@ -93,7 +93,7 @@
     },
     "packages/temporal-quarter-fns": {
       "name": "temporal-quarter-fns",
-      "version": "0.5.0",
+      "version": "1.0.0",
       "dependencies": {
         "temporal-spec": "catalog:",
         "tslib": "catalog:",
@@ -107,7 +107,7 @@
     },
     "packages/temporal-zod": {
       "name": "temporal-zod",
-      "version": "0.8.0",
+      "version": "1.0.0",
       "dependencies": {
         "temporal-polyfill": "catalog:",
         "temporal-spec": "catalog:",
